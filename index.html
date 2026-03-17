@@ -1,0 +1,832 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Zomato</title>
+    <link rel="icon" href="./image/icon.png">
+
+    <link rel="stylesheet" href="./index.css">
+    
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.6.0/css/all.min.css" integrity="sha512-Kc323vGBEqzTmouAECnVceyQqyqdsSiqLQISBL29aUW4U/M7pSPA/gEUZQqv1cwx4OnYxTxve5UMg5GT6L4JJg==" crossorigin="anonymous" referrerpolicy="no-referrer" />     
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Lora:ital,wght@0,400..700;1,400..700&family=Montserrat:ital,wght@0,100..900;1,100..900&family=Poppins:ital,wght@0,100;0,200;0,300;0,400;0,500;0,600;0,700;0,800;0,900;1,100;1,200;1,300;1,400;1,500;1,600;1,700;1,800;1,900&family=Roboto:ital,wght@0,100;0,300;0,400;0,500;0,700;0,900;1,100;1,300;1,400;1,500;1,700;1,900&display=swap');
+        *{
+            margin: 0;
+            padding: 0;
+            font-family: sans-serif;
+            font-size: large;
+        }
+        a{
+            text-decoration: none;
+            color: white;
+        }
+        .head{
+            background-image: url(./zomoto.jpg);
+            width: 100%;
+            height: 450px;
+            background-size: cover;
+            background-repeat: no-repeat;
+            background-position: center;
+            color: white;
+            position: relative;
+        }
+        .bar{
+            position: absolute;
+            top: 30px;
+            left: 50px;
+            visibility: hidden;
+        }
+        .bar i{
+            font-size: 30px;
+        }
+        .nav{
+            width: 100%;
+            display: flex;
+            justify-content: space-between;
+            
+            
+        }
+        .navleft{
+            margin-top: 30px;
+            margin-left: 250px;
+            /* padding: 30px 0 0 260px ; */
+            /* width: 300px; */
+        }
+        .navleft i{
+            margin-right: 10px;
+        }
+        .home{
+            margin-top: 30px;
+            /* padding: 30px 0 0 0 ; */
+            /* gap: 20px;
+            justify-content: flex-end;
+            margin-right:200px ;
+            width: 100%; */
+        }
+        .home ul{
+            list-style: none;
+            display: flex;
+            gap: 20px;
+            margin-right: 350px;
+        }
+        .home li{
+            font-size: 20px;
+            font-family: "Montserrat", sans-serif; 
+        }
+        .content{
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+        }
+        .content h1 em{
+            display: block;
+            font-size: 90px;
+            font-family: 'Franklin Gothic Medium', 'Arial Narrow', Arial, sans-serif;
+            margin-top: 40px;
+        }
+        .content h3{
+            margin-top: 18px;
+            font-size: 40px;
+            font-weight: 400;
+        }
+        .content div{
+            text-align: center;
+        }
+        .inputbox{
+            margin-top: 50px;
+            width: 100%;
+            height: 60px;
+            width: 850px;
+            background-color: white;
+            border-radius: 10px;
+            display: flex;
+            align-items: center;
+            
+        }
+        .i1{
+            height: 100%;
+            width: 35%;
+            display: flex;
+            align-items: center;
+            justify-content: space-evenly;
+        }
+        .loc{
+            color: rgb(238, 93, 185);
+            font-size: 25px;
+        }
+        input{
+            border: none;
+            outline: none;
+            width: 75%;
+        }
+        .down{
+            color: black;
+            font-size: 30px;
+        }
+        .i2{
+            width: 75%;
+            display: flex;
+            align-items: center;
+            justify-content: space-evenly;
+            height: 100%;
+        }
+        .ci2{
+            width: 89%;
+        }
+        .line{
+            color: black;
+            font-size: 25px;
+        }
+        .search{
+            font-size: 20px;
+            color: rgb(45, 44, 44);
+            font-weight: 600;
+        }
+        .con1{
+            display: flex;
+            margin-top: 60px;
+            margin-left: 160px;
+            margin-right: 160px;
+            /* background-color: brown; */
+            /* justify-content: center; */
+            gap: 50px;
+            height: 400px;
+        }
+        .con1-1, .con1-2,.con1-3{
+            /* background-color: blanchedalmond; */
+            height: 270px;
+            width: 490px;
+            /* border-radius: 15px; */
+            border:1px solid rgb(152, 150, 150);
+            transition: transform 1s;
+            border-top-left-radius: 15px;
+            border-top-right-radius: 15px;
+        }
+        :is(.con1-1,.con1-2,.con1-3) div{
+            background-image: url(./soru.jpg);
+            width: 100%;
+            height: 170px; 
+            background-position: center;
+            border-top-left-radius: 15px;
+            border-top-right-radius: 15px;
+        }
+        :is(.con1-1,.con1-2,.con1-3) h3{
+            padding: 20px 0 10px 20px;
+            font-size: 25px;
+            font-weight: 500;
+        }
+        :is(.con1-1,.con1-2,.con1-3) p{
+            padding:0 0 0 20px;
+        }
+        .con1-2 div{
+            background-image: url(./dining.jpg);
+        }
+        .con1-3 div{
+            background-image: url(./fire.jpg);
+        }
+        :is(.con1-1,.con1-2,.con1-3):hover{
+            transform: scale(1.1);
+        }
+
+        @media screen and (max-width:1250px){
+            .bar{
+                visibility: visible;
+            }
+            .nav{
+                visibility: hidden;
+            }
+            .home{
+                visibility: hidden;
+            }
+        }
+
+        .con2{
+            display: flex;
+            flex-direction: column;
+            margin-left: 160px;
+            margin-right: 160px;
+        }
+        .con2 div h3{
+            font-size: 50px;
+            font-weight: 500;
+            margin-bottom: 10px;
+        }
+        .con2 .image{
+            display: flex;
+            width: 100%;
+            height: 400px;
+            
+        }
+        :is(.image-1,.image-2,.image-3,.image-4){
+            background-image: linear-gradient(rgba(0,0,0,0),rgba(0,0,0,0.6)),url(./veliya.jpg);
+            width: 25%;
+            background-size: cover;
+            background-repeat: no-repeat;
+            border-radius: 15px;  
+            margin-right: 15px;
+        }
+        .image-2{
+            background-image: linear-gradient(rgba(0,0,0,0),rgba(0,0,0,0.6)),url(./kadal.jpg);
+        }
+        .image-4{
+            margin: 0;
+            background-image: linear-gradient(rgba(0,0,0,0),rgba(0,0,0,0.6)),url(./light.jpg);
+        }
+        .image-3{
+            background-image: linear-gradient(rgba(0,0,0,0),rgba(0,0,0,0.6)),url(./payasam.jpg);
+        }
+        .con2-1{
+            display: flex;
+            justify-content: space-between;
+            margin-bottom: 30px;
+        }
+        .con2-1 div{
+            display: flex;
+            gap: 15px;
+        }
+        .con2-1 div i{
+            font-size: 25px;;
+        }
+        .con2-1 div p{
+            font-size: 23px;
+            color: rgb(90, 89, 89);           
+        }
+
+        :is(.image-1,.image-2,.image-3,.image-4){
+            position: relative;
+        }
+        .a{
+            position: absolute;
+            left: 20px;
+            bottom: 40px;
+            color: white;
+        }
+
+        .image-1 .p,.image-2 .p,.image-3 .p,.image-4 .p{
+            color: white;
+            position: absolute;
+            left: 20px;
+            bottom: 10px;
+            
+        }
+        .image-1 div p, .image-1 p,.image-2 div p, .image-2 p{
+            font-size: 22px;
+        }
+        .image-3 div p, .image-3 p,.image-4 div p, .image-4 p{
+            font-size: 22px;
+        }
+
+        
+        .con3{
+            margin-top: 130px; 
+            margin-left: 160px;
+            margin-right: 160px;
+            /* background-color: brown; */
+        }
+        .con3 h4,.con3 h4 strong{
+            font-size: 35px;
+            font-weight: 400;
+            margin-bottom: 60px;
+        }
+        .grid{
+            display: grid;
+            /* background-color: aqua; */
+            grid-template-areas: 'one two three' 'four five six' 'seven eight nine';
+        }
+        .area h6{
+            padding: 19px 0 10px 30px;
+            font-size: 25px;
+            font-weight: 500;
+        }
+        .grid p{
+            padding: 5px 0 15px 30px;
+            font-size: 22px;  
+            color: rgb(121, 121, 121);
+        }
+        .grid a{
+            color: black;
+            height: 100px;
+            margin-right: 20px;
+            margin-bottom: 20px;
+            border-radius: 15px;
+            box-shadow: rgba(99, 99, 99, 0.2) 0px 2px 8px 0px;
+            border: none;
+        }
+        .grid a:hover{
+            box-shadow: rgba(0, 0, 0, 0.24) 0px 3px 8px;
+        }
+        .one,.two,.three,.four,.five,.six,.seven,.eight{
+            position: relative;
+        }
+        .one1,.two2,.three3,.four4,.five5,.six6,.seven7,.eight8{
+            position: absolute;
+            top: 40px;
+            right: 15px;
+        }
+        .nine{
+            text-align: center;
+            line-height: 100px;
+        }
+        .nine p{
+            color: black;
+        }
+
+        .conn4{
+            background-color: rgb(254, 249, 248);
+        }
+        .con4{
+            background-color: rgb(254, 249, 248);
+            height: 600px;
+            margin-top: 170px;
+            display: flex;
+            justify-content: center;
+            margin-right: 300px;
+            width: 100%;
+        }
+        .ph-img{
+            /* background-color: aqua; */
+            margin-top: 40px;
+        
+            /* width: 240px; */
+            /* height: 250px; */
+        }
+        .user-id{
+            /* background-color: rgb(240, 217,217); */
+            margin-top: 70px;  
+            /* margin-left: 170px; */
+            width: 40%;
+    
+        }
+        .user-id h1{
+            font-size: 60px;
+            font-weight: 500;
+            margin-bottom: 25px;
+
+        }
+        .user-id p{
+            font-size: 21px;
+            line-height: 35px;
+            color: rgb(77, 77, 77);
+        }
+        .select input{
+            accent-color:#ef4f5f;
+            width: 20px;
+            height: 20px;
+            margin-right: 10px;
+            margin-top: 50px;
+        }
+
+        .select{
+            display: flex;
+        }
+        .ph{
+            margin-left: 100px;
+        }
+
+        .address{
+            height: 55px;
+            border-radius: 7px;
+            width: 63%;
+            margin-top: 20px;
+            padding-left: 15px;
+            font-size: 22px;
+            color: #555;
+            outline: none;
+            border: 1px solid rgba(128, 128, 128, 0.479);
+        }
+        .con4 button{
+            color: white;
+            background-color:#ef4f5f;
+            height: 55px;
+            border-radius: 7px;
+            width: 30%;
+            border: none;
+            font-size: 20px;
+        }
+        #download{
+            margin-top: 25px;
+            font-size: 18px;
+            color: #555;
+        }
+        .user-id img{
+            width: 180px;
+            height: 55px;
+            margin-top: 15px;
+            margin-right: 10px;
+            padding-bottom: 80px;
+        }
+        .con5 p{
+            font-size: 33px;
+        }
+
+        .con5{
+            display: grid;
+            grid-template-areas: 'title''first''second''third''fourth';
+        }
+        .con5 select{
+            margin-top: 20px;
+            height: 85px;
+            border-radius: 10px;
+            border: 1px solid rgba(163, 161, 161, 0.479);
+            font-size: 23px;
+            padding-left: 20px;
+            color: rgb(120, 119, 119);
+        }
+        .con5{
+            /* background-color:rgba(217, 208, 208, 0.068); */
+            margin-left: 160px;
+            margin-right: 160px;
+            padding-top: 50px;
+            padding-bottom: 100px;
+        }
+
+
+
+
+        .con6{
+            background-color:rgba(118, 118, 118, 0.068);
+            /* margin-left: 120px;
+            margin-right: 120px; */
+            padding-top: 50px;
+            height: 550px;
+        }
+        #link-title{
+            display: flex;
+            justify-content: space-between;
+            margin-left: 160px;
+            margin-right: 160px;
+            gap: 10px;
+        }
+        #link-title img{
+            width: 140px;
+            height: 33px;
+        }
+        #region {
+            display: flex;
+        }
+        #region div{
+            width: 130px;
+            height: 43px;
+            border-radius: 7px;
+        }
+        #india{
+            display: flex;
+            justify-content: center;
+            margin-right: 20px;
+            border: 1px solid rgba(128, 128, 128, 0.479);
+        
+        }
+        .india-prop{
+            padding-top: 10px;
+            margin-right: 8px;
+        }
+        
+        .engligh-prop{
+            padding-top: 10px;
+            margin-right: 10px;
+        }
+
+        #region div p{
+            font-size: 20px;
+        }
+
+        #india img{
+            width: 25px;
+            height: 15px;
+        }
+        #english{
+            display: flex;
+            justify-content: center;
+            border: 1px solid rgba(128, 128, 128, 0.479);
+        }
+
+
+        
+        #link-bottom{
+            display: flex;
+            margin-left: 160px;
+            margin-right: 160px;
+            margin-top: 45px;
+            justify-content: space-between;
+        }
+
+        .link-bottom p{
+            margin-bottom: 15px;
+            font-weight: 500;
+            font-size: 20px;
+            letter-spacing: 1px;
+        }
+
+
+        .link-bottom a{
+            display:block;
+            margin-top: 10px;
+            font-size: 20px;
+            text-decoration: none;
+            color: #717171;
+        }
+        #link-bottom i{
+            background-color: black;
+            text-align: center;
+            padding-top: 7px;
+            text-decoration-style: double;
+            color: white;
+            border-radius: 50%;
+            width: 27px;
+            height: 22px;
+            font-size: 14px;
+        }
+        #link-bottom img{
+            margin-top: 6px;
+            width: 150px;
+            height: 50px;
+        }
+
+
+        #bottom-line{
+            display: flex;
+            justify-content: center;
+        }
+
+        #bottom-line > div{
+            width: 100%;            
+            border: 1px solid rgba(128, 128, 128, 0.479);
+            margin-top: 50px;
+            margin-left: 160px;
+            margin-right: 160px;
+        } 
+        #bottom-para p{
+            margin-top: 25px;
+            margin-left: 160px;
+            margin-right: 160px;
+            padding-bottom: 50px;
+            font-size: 19px;
+            color: #5d5c5c;
+            line-height: 25px;
+        }
+        
+    </style>
+</head>
+<body>
+    <div class="head">
+        <div class="bar">
+            <i class="fa-solid fa-bars"></i>
+        </div>
+        <div class="nav">
+            <a href="#" class="navleft">
+                <p><i class="fa-solid fa-mobile-screen"></i>Get the App</p>
+            </a>
+            <div class="home">
+                <ul>
+                    <a href="#"><li>Investor Relations</li></a>
+                    <a href="#"><li>Add restaurant</li></a>
+                    <a href="#"><li>Log in</li></a>
+                    <a href="#"><li>Sign up</li></a>
+                </ul>
+            </div>
+        </div>
+        <div class="content">
+            <h1><em>zomato</em></h1>
+            <h3>Discover the best food & drinks in Chennai</h3>
+            <div class="inputbox">
+                <div class="i1">
+                    <i class="fa-solid fa-location-dot loc"></i>
+                    <input type="text" placeholder="Chennai">
+                    <i class="fa-solid fa-caret-down down"></i>
+                </div>
+                <div class="line">|</div>
+                <div class="i2">
+                    <i class="fa-solid fa-magnifying-glass search"></i>
+                    <input class="ci2" type="text" placeholder="Search for restaurant,cuisine or a dish">
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div class="con1">
+        <div class="con1-1">
+            <div></div>
+            <h3>Order Online</h3>
+            <p>Stay home and order to your doorstep</p>
+        </div>
+        <div class="con1-2">
+            <div></div>
+            <h3>Dining</h3>
+            <p>View the city's favourite dining venues</p>
+        </div>
+        <div class="con1-3">
+            <div></div>
+            <h3>Live Events</h3>
+            <p>Discover Indis's best events & concerts</p>
+        </div>
+    </div>
+
+    <div class="con2">
+        <div><h3>Collections</h3></div>
+        <div class="con2-1">
+            <div>
+                <p>Explore curated lists of top restaurants, cafes, pubs, and bars in Chennai, based on trends</p>
+            </div>
+            <div>
+                <p style="color:rgb(244, 101, 101);">All collections in Chennai</p>
+                <i style="color:rgb(244, 101, 101);" class="fa-solid fa-caret-right"></i>
+            </div>
+        </div>
+        <div class="image">
+            <div class="image-1">
+                <div class="a"><p>Newly Opened Places</p></div>
+                <p class="p">20 Places <i class="fa-solid fa-caret-right"></i></p>
+            </div>
+
+            <div class="image-2">
+                <div class="a"><p>Newly Opened Places</p></div>
+                <p class="p">20 Places <i class="fa-solid fa-caret-right"></i></p>
+            </div>
+
+            <div class="image-3">
+                <div class="a"><p>Newly Opened Places</p></div>
+                <p class="p">20 Places <i class="fa-solid fa-caret-right"></i></p>
+            </div>
+
+
+            <div class="image-4">
+                <div class="a"><p>Newly Opened Places</p></div>
+                <p class="p">20 Places <i class="fa-solid fa-caret-right"></i></p>
+            </div>
+
+        </div>
+    </div>
+
+    <div class="con3">
+        <h4>Popular localities in and around <strong>Chennai</strong></h4>
+        <div class="grid">
+
+            <a href="#" class="area one" style="grid-area: one;">
+                <h6>T.Nagar</h6>
+                <p>385 places</p>
+                <div class="area-nav one1"><i class="fa-solid fa-chevron-right"></i></div>
+            </a>
+            
+            <a href="#" class="area two" style="grid-area: two;">
+                <h6>Nungambakkam</h6>
+                <p>333 places</p>
+                <div class="area-nav two2"><i class="fa-solid fa-chevron-right"></i></div>
+            </a>
+
+            <a href="#" class="area three" style="grid-area: three; margin-right: 0;">
+                <h6>Velacherry</h6>
+                <p>325 places</p>
+                <div class="area-nav three3"><i class="fa-solid fa-chevron-right"></i></div>
+            </a>
+
+            <a href="#" class="area four" style="grid-area: four;">
+                <h6>Adayar</h6>
+                <p>230 places</p>
+                <div class="area-nav four4"><i class="fa-solid fa-chevron-right"></i></div>
+            </a>
+
+            <a href="#" class="area five" style="grid-area: five;">
+                <h6>Anna Nagar East</h6>
+                <p>390 places</p>
+                <div class="area-nav five5"><i class="fa-solid fa-chevron-right"></i></div>
+            </a>
+
+            <a href="#" class="area six" style="grid-area: six; margin-right: 0;">
+                <h6>Thuraipakkam</h6>
+                <p>385 places</p>
+                <div class="area-nav six6"><i class="fa-solid fa-chevron-right"></i></div>
+            </a>
+
+            <a href="#" class="area seven" style="grid-area: seven; margin-bottom: 0;">
+                <h6>Alwarpet</h6>
+                <p>152 places</p>
+                <div class="area-nav seven7"><i class="fa-solid fa-chevron-right"></i></div>
+            </a>
+
+            <a href="#" class="area eight" style="grid-area: eight; margin-bottom: 0;">
+                <h6>T.Nagar</h6>
+                <p>385 places</p>
+                <div class="area-nav eight8"><i class="fa-solid fa-chevron-right"></i></div>
+            </a>
+
+            <a href="#" class="area nine" style="grid-area: nine; margin: 0;">
+                <p>See more <i class="fa-solid fa-chevron-down"></i></p>
+            </a>
+        </div>
+    </div>
+
+    <div class="conn4">
+    <div class="con4">
+        <div class="ph-img">
+            <img src="./ogphone.jpg" width="500px" alt="">
+        </div>
+        <div class="user-id">
+            <h1>Get the Zomato app</h1>
+            <p>We will send you a link, open it on your phone to download the app</p>
+            <div class="select">
+                <p><input type="radio" name="select">Email</p>
+                <p><input type="radio" name="select" class="ph">Phone</p>
+            </div>
+            <input type="text" class="address" placeholder="Email">
+            <button>Share App Link</button>
+            <p id="download">Download app from</p>
+            <img src="./gp.jpg" alt="" class="app-img">
+            <img src="./appstore.jpg" alt="" class="app-img">
+        </div>
+    </div>
+    </div>
+
+
+    
+    <div class="conn5" style="background-color:rgba(217, 208, 208, 0.068);">
+    <div class="con5">
+        <p style="grid-area: title;">Explore options near me</p>
+            <select style="grid-area: first;">
+                <option>Popular cuisines near me</option>
+            </select>
+            <select style="grid-area: second;">
+                <option>Popular restaurant types near me</option>
+            </select>
+            <select style="grid-area: third;">
+                <option>Top Restaurant Chains</option>
+            </select>
+            <select style="grid-area: fourth;">
+                <option>Cities We Deliver To</option>
+            </select>
+    </div>
+    </div>
+
+    <div class="con6">
+        <div id="link-title">
+            <img src="./sonnazomato.jpg" alt="">
+            <div id="region">
+                <div id="india">
+                    <img src="https://zomato-temp.netlify.app/indiaflag.jpg" style="margin-top: 3px;" alt="" class="india-prop">
+                    <p class="india-prop" style="margin: 0 15px 0 5px;">India</p> <i class="fa-solid fa-caret-down india-prop"></i>
+                </div>
+                <div id="english">
+                    <i class="fa-solid fa-globe engligh-prop" style="margin: 2px 10px;"></i>
+                    <p class="engligh-prop">English</p>
+                    <i class="fa-solid fa-caret-down engligh-prop"></i>
+                </div>                                
+            </div>
+        </div>   
+        <div id="link-bottom">
+            <div class="link-bottom">
+                <p>ABOUT ZOMATO</p>
+                <a href="">Who We Are</a>
+                <a href="">Blog</a>
+                <a href="">Work With Us</a>
+                <a href="">Investor Relations</a>
+                <a href="">Report Fraud</a>
+                <a href="">Press Kit</a>
+                <a href="">Contact Us</a>
+            </div>
+            <div class="link-bottom">
+                <p>ZOMAVERSE</p>
+                <a href="">Zomato</a>
+                <a href="">Blinkit</a>
+                <a href="">Feeding india</a>
+                <a href="">Hyperpure</a>
+                <a href="">Zomato Live</a>
+                <a href="">Zomaland</a>
+                <a href="">Weather Union</a>
+            </div>
+            <div class="link-bottom">
+                <p>FOR RESTAURANTS</p>
+                <a href="">partner With Us</a>
+                <a href="">Apps For You</a>
+            </div>
+            <div class="link-bottom">
+                <p>LEARN MORE</p>
+                <a href="">Privacy</a>
+                <a href="">Security</a>
+                <a href="">Terms</a>
+                <a href="">Sitemap</a>
+            </div>
+            <div class="link-bottom">
+                <p>SOCOAL LINKS</p>
+                <div id="link-icons">
+                    <i class="fa-brands fa-linkedin-in"></i>
+                    <i class="fa-brands fa-instagram"></i>
+                    <i class="fa-brands fa-twitter"></i>
+                    <i class="fa-brands fa-youtube"></i>
+                    <i class="fa-brands fa-facebook-f"></i>
+                </div>
+                <a href=""><img src="./appstore.jpg" alt=""></a>
+                <a href=""><img src="./gp.jpg" alt=""></a>
+            </div>
+        </div>
+        <div id="bottom-para">
+            <div id="bottom-line">
+                <div></div>
+            </div>
+            <p>By continuing past this page, you agree to our Terms of Service, Cookie Policy, Privacy Policy and Content Policies. All trademarks are properties of their respective owners. 2008-2024 © Zomato™ Ltd. All rights reserved.</p>
+        </div>   
+
+    </div>
+
+
+</body>
+</html>
